@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilgrim ID Studio</title>
+<style>
+:root{--wine:#8e1026;--gold:#d7a72d;--cream:#fff9ed;--ink:#2c1b19;--accent:#8e1026}
+*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#20232a;font:14px/1.45 Inter,system-ui,Arial,sans-serif}
+header{background:linear-gradient(120deg,#701021,#a51d2f);color:#fff;padding:22px max(20px,calc((100vw - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+header h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#f7dfe2}.wrap{max-width:1240px;margin:22px auto;padding:0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}.tab{background:#e7e9ef;color:#343946}.tab.active,.btn.primary{background:var(--wine);color:#fff}.btn{background:#e8eaf0;color:#252936}.btn.gold{background:#f3d57e;color:#442b00}.btn:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:white;border:1px solid #e2e5eb;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #1c27400a}.panel h2{font-size:17px;margin:0 0 12px}.muted{color:#6b7280}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#555e6d;font-weight:650}.field input,.field select,.field textarea{border:1px solid #d7dbe4;border-radius:9px;padding:10px;font:inherit;min-width:0;background:white}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row.between{justify-content:space-between}.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.mapping{display:grid;grid-template-columns:1fr 1fr;gap:10px}.maprow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0f4}.stat{background:#f7f8fb;border-radius:10px;padding:10px 14px}.stat b{font-size:20px;display:block}.tablewrap{overflow:auto;max-height:340px;border:1px solid #e5e7eb;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:9px;border-bottom:1px solid #edf0f4;text-align:left;white-space:nowrap}th{background:#f6f7fa;position:sticky;top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.idcard{aspect-ratio:0.68;border:2px solid var(--gold);border-radius:13px;background:var(--cream);overflow:hidden;color:var(--ink);position:relative;box-shadow:0 3px 12px #0001;display:flex;flex-direction:column}.idhead{background:var(--accent);color:white;padding:12px;text-align:center;border-bottom:4px solid var(--gold)}.idhead .sangh{font-weight:800;font-size:13px}.idhead .journey{font-weight:800;font-size:17px;margin-top:3px}.idbody{padding:12px;display:flex;gap:10px;flex:1}.photo{width:36%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--gold);border-radius:7px;background:#fff}.details{min-width:0;flex:1}.personname{font-size:17px;font-weight:850;line-height:1.15;overflow-wrap:anywhere;color:var(--accent)}.cardno{font-size:11px;color:#775b19;margin:5px 0}.detail{font-size:11px;padding:4px 0;border-bottom:1px solid #e9dfc7;overflow-wrap:anywhere}.detail b{display:block;font-size:9px;color:#796d58;text-transform:uppercase}.idfoot{background:#7e1b20;color:#fff;text-align:center;padding:9px;font-size:11px;font-weight:750;border-top:3px solid var(--gold)}
+.luggage{aspect-ratio:1.55}.luggage .idbody{padding:10px;gap:10px}.luggage .photo{display:none}.luggage .details{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:5px}.luggage .personname{grid-column:1/-1;font-size:19px}.luggage .detail{background:#fff;border:1px solid #eadfca;border-radius:6px;padding:6px}.luggage .idfoot{font-size:10px}
+.logo{display:block;max-width:78px;width:auto;height:46px;object-fit:contain;margin:0 auto 5px;background:#fff;border-radius:5px;padding:3px}.idhead .subtitle{font-size:10px;margin-top:3px}.idhead .journey{font-size:15px}.idfoot .contact{display:block;font-size:9px;font-weight:500;margin-top:3px}.fieldset{border:1px solid #e2e5eb;border-radius:10px;padding:12px;margin:12px 0 0}.fieldset legend{font-weight:700;padding:0 5px}.checkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.checkoption{display:flex;align-items:center;gap:6px;font-size:12px;color:#444}.checkoption input{accent-color:var(--wine)}.logo-preview{max-width:130px;max-height:70px;object-fit:contain;border:1px solid #e2e5eb;border-radius:8px;padding:5px;display:none}
+.print-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8mm}.print-grid .idcard{width:100%;break-inside:avoid;box-shadow:none}.print-grid.one{grid-template-columns:1fr}.print-grid.luggage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.notice{background:#fff8e7;border:1px solid #f0d995;padding:10px;border-radius:9px;color:#654b10;font-size:12px}.pill{background:#edf5ef;color:#17623b;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700}
+@media(max-width:700px){.grid,.mapping{grid-template-columns:1fr}.wrap{padding:0 10px}.panel{padding:13px}header{padding:18px}header h1{font-size:19px}}
+@media print{
+ @page{size:A4;margin:10mm}body{background:white}.no-print,header,.tabs,.panel:not(.print-panel){display:none!important}.wrap{max-width:none;margin:0;padding:0}.print-panel{display:block!important;border:0;padding:0;margin:0;box-shadow:none}.print-grid{gap:7mm}.idcard{break-inside:avoid;page-break-inside:avoid}.cards{display:block}.print-grid .idcard{margin:0 0 7mm}.luggage-grid .idcard{margin-bottom:7mm}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header><div><h1>🪷 Pilgrim ID Studio</h1><p>Shri Bhaktamar–Siddhachal Chhari Palit Sangh · ID & luggage tag maker</p></div><span class="pill">Local-first MVP</span></header>
+<div class="wrap">
+ <div class="tabs no-print">
+  <button class="tab active" data-tab="people">Pilgrim records</button><button class="tab" data-tab="import">Excel import & mapping</button><button class="tab" data-tab="design">Design & print</button>
+ </div>
+ <section id="people" class="panel no-print">
+  <div class="row between"><h2>1. Pilgrim records</h2><div class="actions"><button class="btn" id="addRow">＋ Add person</button><button class="btn" id="sample">Add another sample</button></div></div>
+  <div class="notice">The app starts with a fictional sample pilgrim for preview. Delete or replace it before printing real IDs.</div>
+  <p class="muted">Add records manually or import an Excel workbook. Photos can be attached individually or in bulk using filenames that match a card number, mobile number or name.</p>
+  <div class="grid" id="personForm">
+   <div class="field"><label>Full name *</label><input id="f_name" placeholder="e.g. ANSHUL MEHTA"></div>
+   <div class="field"><label>Card / pilgrim number</label><input id="f_cardNo" placeholder="Auto assigned if blank"></div>
+   <div class="field"><label>Mobile number *</label><input id="f_mobile" placeholder="10-digit mobile"></div>
+   <div class="field"><label>Age</label><input id="f_age" placeholder="Age"></div>
+   <div class="field"><label>Blood group</label><select id="f_blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></div>
+   <div class="field"><label>Emergency contact</label><input id="f_emergency" placeholder="Emergency phone"></div>
+   <div class="field"><label>City / address</label><input id="f_city" placeholder="Pune"></div>
+   <div class="field"><label>Bus / vehicle</label><input id="f_bus" placeholder="Blue Bus"></div>
+   <div class="field"><label>Group number</label><input id="f_group" placeholder="Group 04"></div>
+   <div class="field"><label>Room / tent</label><input id="f_room" placeholder="Room 126"></div>
+   <div class="field"><label>Bus seat / ticket room</label><input id="f_ticketRoom" placeholder="Seat / ticket room"></div>
+   <div class="field"><label>Photo</label><input id="f_photo" type="file" accept="image/*"></div>
+  </div>
+  <div class="actions" style="margin-top:13px"><button class="btn primary" id="savePerson">Add pilgrim</button><button class="btn" id="clearForm">Clear form</button><label class="btn">Bulk photos<input id="bulkPhotos" type="file" accept="image/*" multiple hidden></label></div>
+  <div class="row between" style="margin-top:20px"><h2 style="margin:0">Records <span id="count" class="muted">(0)</span></h2><button class="btn" id="exportCsv">Export records CSV</button></div>
+  <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Card #</th><th>Name</th><th>Mobile</th><th>Bus</th><th>Room</th><th>Photo</th><th>Action</th></tr></thead><tbody id="records"></tbody></table></div>
+ </section>
+ <section id="import" class="panel no-print hidden">
+  <h2>2. Excel import & field mapping</h2>
+  <div class="notice">Upload .xlsx, .xls or .csv. Your workbook is processed in this browser; it is not uploaded to a server. Map source columns to the fields used on the cards.</div>
+  <div class="row" style="margin:14px 0"><div class="field" style="flex:1"><label>Choose Excel / CSV file</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"></div><div class="field" style="min-width:180px"><label>Worksheet</label><select id="sheetSelect" disabled><option>Upload workbook first</option></select></div></div>
+  <div id="mappingArea" class="hidden"><div class="row between"><b>Map spreadsheet columns</b><span id="rowCount" class="muted"></span></div><div id="mapping" class="mapping"></div><div class="actions" style="margin-top:14px"><button class="btn primary" id="importRows">Validate & import records</button><button class="btn" id="downloadTemplate">Download Excel template</button></div></div>
+  <div id="importPreview" style="margin-top:14px"></div>
+ </section>
+ <section id="design" class="panel no-print hidden">
+  <h2>3. Design & print settings</h2>
+  <div class="grid">
+   <div class="field"><label>Sangh name</label><input id="d_sangh" value="श्री भक्तामर-सिद्धाचल छः रीपालित संघ"></div>
+   <div class="field"><label>Journey / event title</label><input id="d_event" value="पालिताना तीर्थ पैदल यात्रा"></div>
+   <div class="field"><label>Extra card line (date, destination or message)</label><input id="d_subtitle" placeholder="e.g. 12–18 January · Palitana"></div>
+   <div class="field"><label>Contact / helpline (optional)</label><input id="d_contact" placeholder="e.g. Yatra helpdesk: +91 …"></div>
+   <div class="field"><label>Primary colour</label><input id="d_colour" type="color" value="#8e1026"></div>
+   <div class="field"><label>Gold / border colour</label><input id="d_gold" type="color" value="#d7a72d"></div>
+   <div class="field"><label>Upload logo (optional)</label><input id="d_logo" type="file" accept="image/*"><img id="logoPreview" class="logo-preview" alt="Uploaded logo preview"><button class="btn" type="button" id="clearLogo" style="display:none;align-self:flex-start">Remove logo</button></div>
+   <div class="field"><label>Footer text</label><input id="d_footer" value="श्री भक्तामर-सिद्धाचल छः रीपालित संघ"></div>
+   <div class="field"><label>Card type to preview / print</label><select id="cardType"><option value="individual">Individual pilgrim ID</option><option value="luggage">Luggage / bus tag</option></select></div>
+   <div class="field"><label>Print layout</label><select id="layout"><option value="sheet">Multiple cards on A4</option><option value="single">One card per page</option></select></div>
+   <div class="field"><label>Record selection</label><select id="selection"><option value="all">All records</option><option value="bus">Selected bus</option></select></div>
+   <div class="field hidden" id="busFilterWrap"><label>Bus name</label><input id="busFilter" placeholder="e.g. Blue Bus"></div>
+  </div>
+  <fieldset class="fieldset"><legend>Details shown on the card</legend><div id="detailOptions" class="checkgrid"></div><p class="muted" style="margin:8px 0 0">Choose the personal details to print. The same selection applies to individual IDs and luggage tags.</p></fieldset>
+  <div class="actions" style="margin-top:14px"><button class="btn primary" id="refreshPreview">Update preview</button><button class="btn gold" id="printBtn">Print / Save PDF</button></div>
+  <p class="muted">Use your browser's print dialog and choose “Save as PDF”. For physical printing, check paper size A4, scale 100%, and disable browser headers/footers. For double-sided luggage tags, print the front/back artwork as separate passes after confirming the printer's flip direction.</p>
+ </section>
+ <section class="panel print-panel" id="previewPanel">
+  <div class="row between no-print"><h2>Live preview</h2><span id="previewMeta" class="muted">No records yet</span></div>
+  <div id="previewCards" class="print-grid"></div>
+ </section>
+</div>
+<script>
+const fields=[
+ ['name','Full name'],['cardNo','Card / pilgrim number'],['mobile','Mobile number'],['age','Age'],['blood','Blood group'],['emergency','Emergency contact'],['city','City / address'],['bus','Bus / vehicle'],['group','Group number'],['room','Room / tent'],['ticketRoom','Bus seat / ticket room']
+];
+const samplePerson=cardNo=>({cardNo,name:'SAMPLE PILGRIM',mobile:'0000000000',age:'00',blood:'Unknown',emergency:'0000000000',city:'SAMPLE CITY',bus:'SAMPLE BUS',group:'SAMPLE',room:'000',ticketRoom:'000'});
+let people=[samplePerson('SAMPLE-001')],editing=null,workbook=null,rawRows=[],headers=[],logoData='';
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));['people','import','design'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function val(k){return $('f_'+k)?.value?.trim()||''}
+function clearForm(){editing=null;fields.forEach(([k])=>{if($('f_'+k))$('f_'+k).value=''});$('f_photo').value='';$('savePerson').textContent='Add pilgrim'}
+$('clearForm').onclick=clearForm;
+function fileData(file){return new Promise((res,rej)=>{if(!file)return res('');let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+$('savePerson').onclick=async()=>{let obj={};fields.forEach(([k])=>obj[k]=val(k));if(!obj.name||!obj.mobile){alert('Full name and mobile number are required.');return}if(!obj.cardNo)obj.cardNo=editing!==null?people[editing].cardNo:String(people.length+1).padStart(3,'0');let photo=await fileData($('f_photo').files[0]);if(photo)obj.photo=photo;if(editing!==null){people[editing]={...people[editing],...obj,photo:photo||people[editing].photo}}else people.push({...obj,photo});clearForm();renderRecords();renderPreview()};
+function editPerson(i){let p=people[i];editing=i;fields.forEach(([k])=>{if($('f_'+k))$('f_'+k).value=p[k]||''});$('savePerson').textContent='Save changes';setTab('people');window.scrollTo({top:0,behavior:'smooth'})}
+function renderRecords(){$('count').textContent='('+people.length+')';$('records').innerHTML=people.map((p,i)=>`<tr><td>${safe(p.cardNo)}</td><td>${safe(p.name)}</td><td>${safe(p.mobile)}</td><td>${safe(p.bus)}</td><td>${safe(p.room)}</td><td>${p.photo?'✓':'—'}</td><td><button class="btn" onclick="editPerson(${i})">Edit</button> <button class="btn" onclick="removePerson(${i})">×</button></td></tr>`).join('')}
+function removePerson(i){if(confirm('Delete '+people[i].name+'?')){people.splice(i,1);renderRecords();renderPreview()}}
+$('addRow').onclick=()=>{clearForm();window.scrollTo({top:0,behavior:'smooth'})};
+$('sample').onclick=()=>{let number=1;while(people.some(p=>p.cardNo===`SAMPLE-${String(number).padStart(3,'0')}`))number++;people.push(samplePerson(`SAMPLE-${String(number).padStart(3,'0')}`));renderRecords();renderPreview()};
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+const aliases={name:['name','yatri_name','pilgrim','full_name','passenger'],cardNo:['cardno','card_number','id','serial','srno'],mobile:['mobile','phone','telephone','contact','mobile_no'],age:['age','years'],blood:['blood','bloodgroup','blood_group'],emergency:['emergency','emergency_no','alternate_contact'],city:['city','address','place'],bus:['bus','busname','vehicle'],group:['group','groupno','group_number'],room:['room','roomno','dharamshala','tent'],ticketRoom:['ticketroom','seat','ticket_room','seatno']};
+function guessMap(){let m={};fields.forEach(([k])=>{let h=headers.find(h=>aliases[k].includes(norm(h))||norm(h)===norm(k));m[k]=h||''});return m}
+let mapping={};
+$('excelFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!window.XLSX){alert('Excel library did not load. Check your internet connection, or use CSV.');return}let data=await f.arrayBuffer();workbook=XLSX.read(data,{type:'array'});$('sheetSelect').innerHTML=workbook.SheetNames.map(s=>`<option>${safe(s)}</option>`).join('');$('sheetSelect').disabled=false;loadSheet()};
+$('sheetSelect').onchange=loadSheet;
+function loadSheet(){if(!workbook)return;let ws=workbook.Sheets[$('sheetSelect').value];rawRows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});headers=rawRows.length?Object.keys(rawRows[0]):[];mapping=guessMap();$('mapping').innerHTML=fields.map(([k,label])=>`<div class="maprow"><b>${label}${['name','mobile'].includes(k)?' *':''}</b><select data-key="${k}"><option value="">— Not mapped —</option>${headers.map(h=>`<option value="${safe(h)}" ${mapping[k]===h?'selected':''}>${safe(h)}</option>`).join('')}</select></div>`).join('');$('mappingArea').classList.remove('hidden');$('rowCount').textContent=rawRows.length+' rows · '+headers.length+' columns';$('importPreview').innerHTML=''}
+$('importRows').onclick=()=>{document.querySelectorAll('#mapping select').forEach(s=>mapping[s.dataset.key]=s.value);if(!mapping.name||!mapping.mobile){alert('Map Full name and Mobile number before importing.');return}let bad=0,added=0;rawRows.forEach((r,i)=>{let p={};fields.forEach(([k])=>p[k]=mapping[k]?String(r[mapping[k]]??'').trim():'');if(!p.name||!p.mobile){bad++;return}if(!p.cardNo)p.cardNo=String(people.length+1).padStart(3,'0');people.push(p);added++});renderRecords();renderPreview();$('importPreview').innerHTML=`<div class="notice">${added} records imported. ${bad} rows skipped because name or mobile was missing. Review records before printing.</div>`;setTab('people')};
+$('downloadTemplate').onclick=()=>{let csv='Card Number,Full Name,Mobile Number,Age,Blood Group,Emergency Contact,City,Bus,Group,Room,Ticket Room\\n,ANSHUL MEHTA,9422314190,39,B+,9422314191,PUNE,Blue Bus,04,126,04\\n';download('pilgrim-import-template.csv',csv,'text/csv')};
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('exportCsv').onclick=()=>{let rows=[fields.map(f=>f[1]).join(','),...people.map(p=>fields.map(([k])=>'"'+String(p[k]||'').replace(/"/g,'""')+'"').join(','))];download('pilgrim-records.csv',rows.join('\n'),'text/csv')};
+$('bulkPhotos').onchange=async e=>{let files=[...e.target.files];let matched=0;for(let f of files){let key=norm(f.name.replace(/\.[^.]+$/,''));let p=people.find(x=>[x.cardNo,x.mobile,x.name].some(v=>norm(v)===key));if(p){p.photo=await fileData(f);matched++}}renderRecords();renderPreview();alert(`${matched} photo(s) matched. Name files using card number, mobile number or exact pilgrim name.`)};
+const detailFields=[['mobile','Mobile'],['age','Age'],['blood','Blood group'],['emergency','Emergency contact'],['city','City / address'],['bus','Bus / vehicle'],['group','Group number'],['room','Room / tent'],['ticketRoom','Bus seat / ticket room']];
+$('detailOptions').innerHTML=detailFields.map(([key,label])=>`<label class="checkoption"><input type="checkbox" data-detail="${key}" checked> ${label}</label>`).join('');
+function shownDetails(){return [...document.querySelectorAll('[data-detail]:checked')].map(x=>x.dataset.detail)}
+$('d_logo').onchange=async e=>{logoData=await fileData(e.target.files[0]);$('logoPreview').src=logoData;$('logoPreview').style.display=logoData?'block':'none';$('clearLogo').style.display=logoData?'inline-block':'none';renderPreview()};
+$('clearLogo').onclick=()=>{$('d_logo').value='';logoData='';$('logoPreview').removeAttribute('src');$('logoPreview').style.display='none';$('clearLogo').style.display='none';renderPreview()};
+function config(){document.documentElement.style.setProperty('--accent',$('d_colour').value);document.documentElement.style.setProperty('--gold',$('d_gold').value);document.documentElement.style.setProperty('--wine',$('d_colour').value);return {sangh:$('d_sangh').value,event:$('d_event').value,subtitle:$('d_subtitle').value,contact:$('d_contact').value,footer:$('d_footer').value,colour:$('d_colour').value,gold:$('d_gold').value}}
+function card(p,type,c){let isL=type==='luggage';let photo=p.photo?`<img class="photo" src="${p.photo}">`:`<div class="photo" style="display:${isL?'none':'grid'};place-items:center;color:#aaa;font-size:10px;text-align:center">PHOTO<br>HERE</div>`;let details=(isL?[['bus','Bus / vehicle'],['group','Group number'],['room','Room / tent'],['blood','Blood group'],['emergency','Emergency contact'],['city','City / address'],['ticketRoom','Bus seat / ticket room'],['mobile','Mobile']]:detailFields).filter(([key])=>shownDetails().includes(key)).map(([key,label])=>[label,p[key]]);return `<article class="idcard ${isL?'luggage':''}" style="border-color:${c.gold}"><div class="idhead" style="background:${c.colour};border-color:${c.gold}">${logoData?`<img class="logo" src="${logoData}" alt="Organization logo">`:''}<div class="sangh">${safe(c.sangh)}</div><div class="journey">${isL?'यात्री सामान पहचान पत्र':safe(c.event)}</div>${c.subtitle?`<div class="subtitle">${safe(c.subtitle)}</div>`:''}</div><div class="idbody">${photo}<div class="details"><div class="personname">${safe(p.name)}</div><div class="cardno">यात्री क्रमांक / CARD NO. ${safe(p.cardNo)}</div>${details.map(([l,v])=>`<div class="detail"><b>${safe(l)}</b>${safe(v||'—')}</div>`).join('')}</div></div><div class="idfoot" style="background:${c.colour};border-color:${c.gold}">${safe(c.footer)}${isL?' · '+safe(p.bus||'BUS NOT ASSIGNED'):''}${c.contact?`<span class="contact">${safe(c.contact)}</span>`:''}</div></article>`}
+function selected(){return $('selection').value==='bus'?people.filter(p=>norm(p.bus)===norm($('busFilter').value)):people}
+function renderPreview(forPrint=false){let c=config(),type=$('cardType').value,arr=selected();$('previewCards').className='print-grid '+(type==='luggage'?'luggage-grid':'')+($('layout').value==='single'?' one':'');$('previewCards').innerHTML=(forPrint?arr:arr.slice(0,100)).map(p=>card(p,type,c)).join('');$('previewMeta').textContent=`${arr.length} record(s) · ${type==='luggage'?'Luggage tags':'Individual IDs'}${!forPrint&&arr.length>100?' · preview capped at 100':''}`; }
+$('selection').onchange=()=>{$('busFilterWrap').classList.toggle('hidden',$('selection').value!=='bus');renderPreview()};
+['cardType','layout','busFilter','d_sangh','d_event','d_subtitle','d_contact','d_colour','d_gold','d_footer'].forEach(id=>$(id).addEventListener('input',renderPreview));document.querySelectorAll('[data-detail]').forEach(x=>x.addEventListener('change',renderPreview));
+$('refreshPreview').onclick=renderPreview;$('printBtn').onclick=()=>{if(!people.length){alert('Add or import records first.');return}renderPreview(true);window.print()};
+renderRecords();renderPreview();
+</script>
+</body></html>

@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logo Pilgrim ID Card</title>
+  <style>
+    @font-face {
+      font-family: "Yatra One";
+      src: url("assets/YatraOne-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      --maroon: #781322;
+      --maroon-dark: #5c0b17;
+      --gold: #d4a338;
+      --cream: #fffcf0;
+      --ink: #5a2818;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: white;
+      color: var(--ink);
+      font-family: "Yatra One", "Noto Sans Devanagari", "Nirmala UI", Mangal, system-ui, sans-serif;
+    }
+
+    .instructions {
+      max-width: 420px;
+      margin: 0;
+      color: #5f6470;
+      font-size: 13px;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .id-card {
+      width: min(420px, 100%);
+      height: 620px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      /* background: var(--cream); */
+      box-shadow: 0 12px 30px #0003;
+    }
+
+    .top-section {
+      flex: none;
+      padding: 10px 10px 7px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .emblem {
+      width: 200px;
+      height: 154px;
+      flex: none;
+      /* z-index: 1; */
+      overflow: hidden;
+      /* display: grid; */
+      /* place-items: center; */
+      /* border: 3px solid var(--gold); */
+      /* border-radius: 50%; */
+      background: white;
+      /* box-shadow: 0 4px 10px #78132240; */
+    }
+
+    .emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .banners {
+      min-width: 0;
+      flex: 1;
+      margin-left: -25px;
+      padding-top: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .organization,
+    .journey {
+      color: #fff;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      border: 2px solid var(--gold);
+      text-align: center;
+      box-shadow: 0 3px 7px #0002;
+      width: max-content;
+    align-self: anchor-center;
+    }
+
+    .organization {
+      padding: 8px 30px 8px 30px;
+      border-radius: 30px;
+    }
+
+    .organization h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.28;
+    }
+
+    .journey {
+      padding: 6px 30px 6px 30px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.25;
+    }
+
+    .id-title {
+      margin: -40px 0 0 160px;
+      text-align: center;
+      color: var(--maroon);
+    }
+
+    .id-title h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 850;
+      line-height: 1.18;
+    }
+
+    .id-title p {
+      margin: 2px 0 0;
+      color: var(--ink);
+      font: 750 11px/1.2 system-ui, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    .details-section {
+      height: 300px;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 3px 14px 9px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .identity-row {
+      height: 120px;
+      flex: none;
+      display: flex;
+      align-items: stretch;
+      gap: 9px;
+    }
+
+    .photo-frame {
+      width: 100px;
+      height: 120px;
+      flex: none;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      background: white;
+      color: #8c6d53;
+      text-align: center;
+      box-shadow: inset 0 0 8px #d4a33826;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .details-column {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      /* justify-content: center; */
+      gap: 5px;
+    }
+
+    .location {
+      padding: 4px 6px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      background: linear-gradient(#fdf3cf, #f7e4a3);
+      text-align: center;
+    }
+
+    .location strong {
+      display: block;
+      color: var(--maroon);
+      font-size: 12px;
+      line-height: 1.15;
+    }
+
+    .location span {
+      display: block;
+      margin-top: 2px;
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .identity-name {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 0 2px;
+    }
+
+    .quick-details {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 0 7px;
+    }
+
+    .quick-detail {
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 2px 0;
+      border-bottom: 1px dashed #c49a45;
+    }
+
+    .quick-detail-label {
+      flex: none;
+      color: var(--maroon);
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .quick-detail-label small {
+      color: #766c5b;
+      font: 500 10px/1.1 system-ui, sans-serif;
+    }
+
+    .quick-detail-value {
+      min-width: 0;
+      color: #1f2937;
+      font: 600 12px/1.1 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .fields-grid {
+      min-height: 0;
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+      align-content: stretch;
+      gap: 0 9px;
+    }
+
+    .field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      color: var(--maroon);
+      padding: 0 3px 1px;
+      border-bottom: 1px dashed #c49a45;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+
+    .field-label {
+      min-width: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 3px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .field-label small {
+      color: #766c5b;
+      font: 500 7px/1.1 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+
+    .field-value {
+      min-width: 0;
+      min-height: 12px;
+      padding: 0;
+      color: #1f2937;
+      font-weight: 600;
+      font-family: system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .name-primary {
+      display: block;
+      color: var(--maroon);
+      font-size: 20px;
+      font-weight: 800;
+      font-family: "Yatra One", "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
+      line-height: 1;
+    }
+
+    .name-secondary {
+      display: block;
+      margin-top: 4px;
+      color: #655b50;
+      font-size: 10px;
+      font-weight: 650;
+      line-height: 1.1;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 1px dashed var(--gold);
+      outline-offset: 2px;
+    }
+
+    .bottom-artwork {
+      min-height: 0;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      border-top: 2px solid var(--gold);
+      background: #fff8df;
+    }
+
+    .temple-art {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center 36%;
+    }
+
+    .footer-strip {
+      position: absolute;
+      right: 7px;
+      bottom: 5px;
+      left: 7px;
+      padding: 6px 8px;
+      border: 1px solid var(--gold);
+      background: #781322f2;
+      color: #fff6d6;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    .print-button {
+      padding: 9px 18px;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      background: var(--maroon);
+      color: white;
+      cursor: pointer;
+      font: 650 14px system-ui, sans-serif;
+    }
+
+    @media (max-width: 430px) {
+      body { padding: 10px 6px; }
+      .id-card { height: auto; min-height: 620px; }
+      .top-section { padding-right: 9px; padding-left: 9px; }
+      .emblem { width: 37vw; height: 37vw; max-width: 154px; max-height: 154px; }
+      .banners { margin-left: -22px; }
+      .organization { padding-left: 24px; }
+      .organization h1 { font-size: clamp(13px, 4vw, 17px); }
+      .journey { padding-left: 22px; font-size: clamp(11px, 3.6vw, 15px); }
+      .id-title { margin-left: 30%; }
+      .details-section { gap: 8px; padding-right: 9px; padding-left: 9px; }
+      .photo-frame { width: 100px; }
+      .field-label small { display: none; }
+      .quick-detail-label small { display: none; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { min-height: 0; padding: 0; background: white; }
+      .instructions, .print-button { display: none; }
+      .id-card {
+        width: 90mm;
+        height: 145mm;
+        border-radius: 2mm;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .emblem { width: 31mm; height: 31mm; }
+      .organization h1 { font-size: 10pt; }
+      .journey { font-size: 9pt; }
+      .id-title h2 { font-size: 11pt; }
+      .id-title p { font-size: 7pt; }
+      .details-section { height: 76mm; gap: 1.5mm; padding: 1mm 3mm 1mm; }
+      .identity-row { height: 25mm; gap: 2mm; }
+      .photo-frame { width: 21mm; height: 25mm; }
+      .location strong { font-size: 8pt; }
+      .location span { font-size: 5.5pt; }
+      .quick-detail { gap: 1mm; padding: .3mm 0; }
+      .quick-detail-label { font-size: 5.5pt; }
+      .quick-detail-label small { font-size: 4pt; }
+      .quick-detail-value { font-size: 6pt; }
+      .field { font-size: 6pt; padding: .5mm 1mm 1mm; }
+      .field-label { line-height: 1.05; }
+      .field-label small { font-size: 4.5pt; }
+      .field-value { min-height: 2.5mm; font-size: 6.5pt; }
+      .name-primary { font-size: 8pt; }
+      .name-secondary { font-size: 5.5pt; }
+      .footer-strip { font-size: 6.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <p class="instructions">Click any card text to edit it. Change the layout and styles in <code>sample-id-logo.html</code>.</p>
+
+  <main class="id-card" aria-label="Editable pilgrim ID card">
+    <header class="top-section">
+      <div class="header-row">
+        <div class="emblem">
+          <img src="assets/sangh_logo copy.png" alt="Shri Bhaktamar Siddhachal Sangh logo">
+        </div>
+        <div class="banners">
+          <div class="organization">
+            <h1 contenteditable="true">श्री भक्तामर-सिद्धाचल<br>छः रीपालित संघ</h1>
+          </div>
+          <div class="journey" contenteditable="true">पालिताना तीर्थ पैदल यात्रा</div>
+        </div>
+      </div>
+      <div class="id-title">
+        <h2 contenteditable="true">यात्री पहचान पत्र</h2>
+        <p contenteditable="true">PILGRIM ID CARD</p>
+      </div>
+    </header>
+
+    <section class="details-section" aria-label="Pilgrim details">
+      <div class="identity-row">
+        <div class="photo-frame">
+          <img src="assets/Anshul_Mehta.png" alt="Sample pilgrim photo">
+        </div>
+        <div class="details-column">
+          <div class="location">
+            <strong contenteditable="true">पालिताना · शत्रुंजय गिरिराज</strong>
+            <span contenteditable="true">पैदल यात्रा | श्रद्धा · संयम · साधना</span>
+          </div>
+          <div class="identity-name">
+            <span class="name-primary" lang="hi" contenteditable="true">अंशुल मेहता</span>
+            <span class="name-secondary" lang="en" contenteditable="true">ANSHUL MEHTA</span>
+          </div>
+          <div class="quick-details">
+            <div class="quick-detail">
+              <span class="quick-detail-label">मोबाइल <small>Mobile</small></span>
+              <span class="quick-detail-value" contenteditable="true">0000000000</span>
+            </div>
+            <div class="quick-detail">
+              <span class="quick-detail-label">आयु <small>Age</small></span>
+              <span class="quick-detail-value" contenteditable="true">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fields-grid">
+          <div class="field">
+            <span class="field-label">रक्त समूह <small>Blood group</small></span>
+            <span class="field-value" contenteditable="true">Unknown</span>
+          </div>
+          <div class="field">
+            <span class="field-label">आपातकालीन संपर्क <small>Emergency contact</small></span>
+            <span class="field-value" contenteditable="true">0000000000</span>
+          </div>
+          <div class="field">
+            <span class="field-label">शहर / पता <small>City / address</small></span>
+            <span class="field-value" contenteditable="true">SAMPLE CITY</span>
+          </div>
+          <div class="field">
+            <span class="field-label">बस / वाहन <small>Bus / vehicle</small></span>
+            <span class="field-value" contenteditable="true">SAMPLE VEHICLE</span>
+          </div>
+          <div class="field">
+            <span class="field-label">परिवार / ग्रुप <small>Family / group</small></span>
+            <span class="field-value" contenteditable="true">SAMPLE</span>
+          </div>
+          <div class="field">
+            <span class="field-label">ग्रुप नंबर <small>Group number</small></span>
+            <span class="field-value" contenteditable="true">SAMPLE-04</span>
+          </div>
+          <div class="field">
+            <span class="field-label">कमरा / टेंट <small>Room / tent</small></span>
+            <span class="field-value" contenteditable="true">—</span>
+          </div>
+          <div class="field">
+            <span class="field-label">बस सीट / टिकट रूम <small>Bus seat / ticket room</small></span>
+            <span class="field-value" contenteditable="true">—</span>
+          </div>
+          <div class="field">
+            <span class="field-label">यात्री क्रमांक <small>Pilgrim ID</small></span>
+            <span class="field-value" contenteditable="true">SAMPLE-001</span>
+          </div>
+          <div class="field">
+            <span class="field-label">बस नंबर <small>Bus number</small></span>
+            <span class="field-value" contenteditable="true">SAMPLE BUS</span>
+          </div>
+      </div>
+    </section>
+
+    <section class="bottom-artwork" aria-label="Shatrunjaya temple artwork">
+      <img class="temple-art" src="assets/99054bd8-592f-41ab-93fd-a28b867da120.webp" alt="Shatrunjaya temple at sunrise">
+      <div class="footer-strip" contenteditable="true">शाश्वत तीर्थ गिरिराज की मंगल यात्रा</div>
+    </section>
+  </main>
+
+  <button class="print-button" type="button" onclick="window.print()">Print / Save as PDF</button>
+</body>
+</html>

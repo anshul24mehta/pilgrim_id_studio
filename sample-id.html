@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editable Pilgrim ID Card Sample</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #8e1026;
+      --wine-dark: #68101e;
+      --gold: #d7a72d;
+      --paper: #fffdf8;
+      --ink: #2c1b19;
+      --muted: #71685c;
+      --line: #e8dfce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f3f4f7;
+      color: var(--ink);
+      font: 14px/1.35 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .page { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+    .page-header { margin-bottom: 20px; }
+    .page-header h1 { margin: 0 0 6px; font-size: 24px; }
+    .page-header p { margin: 0; color: var(--muted); }
+    .demo-note { margin-top: 12px; color: #654b10; }
+
+    .card-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .id-card {
+      aspect-ratio: 1.586;
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #d6c492;
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px #251b160d;
+    }
+
+    .card-header {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 3px solid var(--gold);
+      background: var(--wine);
+      color: white;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      padding: 2px;
+      border-radius: 7px;
+      background: white;
+      object-fit: contain;
+    }
+
+    .brand { min-width: 0; }
+    .brand-name { display: block; font-size: 12px; font-weight: 800; line-height: 1.2; }
+    .event-name { display: block; margin-top: 3px; font-size: 11px; }
+    .card-content { min-height: 0; flex: 1; padding: 11px; }
+
+    .front-content { display: flex; gap: 12px; }
+    .portrait-frame {
+      width: 31%;
+      flex: none;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      border-radius: 9px;
+      background: #f1eee8;
+    }
+    .portrait { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .person-details { min-width: 0; flex: 1; }
+    .person-name { margin: 1px 0 2px; color: var(--wine); font-size: 19px; font-weight: 850; line-height: 1.05; overflow-wrap: anywhere; }
+    .person-name-english { margin: 0 0 5px; color: var(--muted); font-size: 11px; font-weight: 650; line-height: 1.1; }
+    .card-number {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: #f7efdc;
+      color: #755817;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px; }
+    .detail { min-width: 0; }
+    .detail-label { display: block; color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .detail-value { display: block; margin-top: 1px; font-size: 11px; font-weight: 750; overflow-wrap: anywhere; }
+    .card-footer {
+      min-height: 23px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      background: #f8f5ee;
+      color: #5e4d32;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .back-header { justify-content: space-between; }
+    .back-header .brand-name { font-size: 11px; letter-spacing: .04em; }
+    .back-card-number { flex: none; font-size: 9px; font-weight: 800; }
+    .back-content { display: flex; flex-direction: column; gap: 8px; }
+    .section-title { margin: 0 0 5px; color: var(--wine); font-size: 9px; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+    .emergency {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid #ead8b4;
+      border-radius: 8px;
+      background: #fff9ed;
+    }
+    .emergency strong { color: var(--wine); font-size: 12px; overflow-wrap: anywhere; }
+    .instructions { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .instructions li { display: flex; align-items: flex-start; gap: 6px; font-size: 9px; }
+    .step {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--wine);
+      color: white;
+      font-size: 7px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 20px 12px 30px; }
+      .card-pair { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      body { background: white; }
+      .page { max-width: none; padding: 0; }
+      .page-header { display: none; }
+      .card-pair { grid-template-columns: repeat(2, 85.6mm); gap: 4mm; justify-content: center; }
+      .id-card { width: 85.6mm; height: 54mm; aspect-ratio: auto; border-radius: 2mm; box-shadow: none; break-inside: avoid; }
+      .card-header { min-height: 13mm; padding: 2mm 3mm; gap: 2mm; }
+      .logo { width: 9mm; height: 9mm; }
+      .brand-name { font-size: 8pt; }
+      .event-name { margin-top: 1mm; font-size: 7pt; }
+      .card-content { padding: 2.5mm; }
+      .front-content { gap: 2.5mm; }
+      .person-name { font-size: 13pt; }
+      .person-name-english { margin-bottom: 2mm; font-size: 7pt; }
+      .card-number { margin-bottom: 2mm; font-size: 7pt; }
+      .details-grid { gap: 1.5mm 2mm; }
+      .detail-label { font-size: 6pt; }
+      .detail-value { font-size: 8pt; }
+      .card-footer { min-height: 5mm; padding: 1mm 2mm; font-size: 6pt; }
+      .back-header .brand-name { font-size: 8pt; }
+      .back-card-number { font-size: 6.5pt; }
+      .back-content { gap: 2mm; }
+      .section-title { margin-bottom: 1mm; font-size: 6.5pt; }
+      .emergency { padding: 1.5mm 2mm; }
+      .emergency strong { font-size: 9pt; }
+      .instructions { gap: 1mm; }
+      .instructions li { gap: 1.5mm; font-size: 6.5pt; }
+      .step { width: 3.5mm; height: 3.5mm; font-size: 5pt; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Editable Pilgrim ID Card</h1>
+      <p>This sample is built with HTML and CSS. Edit the card markup and styles in <code>sample-id.html</code>.</p>
+      <p class="demo-note">Replace the sample contact details before printing real cards.</p>
+    </header>
+
+    <section class="card-pair" aria-label="Sample pilgrim ID card front and back">
+      <article class="id-card" aria-label="ID card front">
+        <header class="card-header">
+          <img class="logo" src="assets/sangh_logo.png" alt="Sangh logo">
+          <div class="brand">
+            <strong class="brand-name">श्री भक्तामर-सिद्धाचल छः रीपालित संघ</strong>
+            <span class="event-name">पालिताना तीर्थ पैदल यात्रा</span>
+          </div>
+        </header>
+        <div class="card-content front-content">
+          <div class="portrait-frame">
+            <img class="portrait" src="assets/Anshul_Mehta.png" alt="Sample pilgrim portrait">
+          </div>
+          <div class="person-details">
+            <h2 class="person-name" lang="hi">अंशुल मेहता</h2>
+            <p class="person-name-english" lang="en">ANSHUL MEHTA</p>
+            <span class="card-number">PILGRIM NO. SAMPLE-001</span>
+            <div class="details-grid">
+              <div class="detail"><span class="detail-label">Mobile</span><strong class="detail-value">0000000000</strong></div>
+              <div class="detail"><span class="detail-label">Group</span><strong class="detail-value">SAMPLE</strong></div>
+              <div class="detail"><span class="detail-label">Bus</span><strong class="detail-value">SAMPLE BUS</strong></div>
+              <div class="detail"><span class="detail-label">Room</span><strong class="detail-value">000</strong></div>
+            </div>
+          </div>
+        </div>
+        <footer class="card-footer">
+          <span>यात्री पहचान पत्र · PILGRIM ID</span>
+          <span>DEMO CARD</span>
+        </footer>
+      </article>
+
+      <article class="id-card" aria-label="ID card back">
+        <header class="card-header back-header">
+          <div class="brand">
+            <strong class="brand-name">PERSONAL &amp; YATRA DETAILS</strong>
+            <span class="event-name">पालिताना तीर्थ पैदल यात्रा</span>
+          </div>
+          <span class="back-card-number">SAMPLE-001</span>
+        </header>
+        <div class="card-content back-content">
+          <section aria-labelledby="emergency-title">
+            <h2 class="section-title" id="emergency-title">Emergency information</h2>
+            <div class="emergency">
+              <span class="detail-label">Emergency contact</span>
+              <strong>0000000000</strong>
+            </div>
+            <div class="details-grid" style="margin-top:7px">
+              <div class="detail"><span class="detail-label">Blood group</span><strong class="detail-value">Unknown</strong></div>
+              <div class="detail"><span class="detail-label">City</span><strong class="detail-value">SAMPLE CITY</strong></div>
+            </div>
+          </section>
+          <section aria-labelledby="instructions-title">
+            <h2 class="section-title" id="instructions-title">Important information</h2>
+            <ol class="instructions">
+              <li><span class="step">1</span><span>Keep this ID with you during the yatra.</span></li>
+              <li><span class="step">2</span><span>For assistance, contact the yatra organizers.</span></li>
+              <li><span class="step">3</span><span>Please return a found card to the Sangh desk.</span></li>
+            </ol>
+          </section>
+        </div>
+        <footer class="card-footer">
+          <span>YATRA HELPLINE: —</span>
+          <span>DEMO CARD · REPLACE DETAILS</span>
+        </footer>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

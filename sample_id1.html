@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>यात्री पहचान पत्र - Pilgrim ID Card</title>
+  <!-- Google Fonts for crisp Devanagari & English rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon: #781322;
+      --maroon-dark: #5c0b17;
+      --gold: #d4a338;
+      --gold-light: #f9efc8;
+      --cream-bg: #fffcf0;
+      --text-brown: #5a2818;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      padding: 20px;
+    }
+
+    /* Main ID Card Container (Standard Event Lanyard Card Ratio) */
+    .id-card {
+      width: 420px;
+      height: 620px;
+      background: linear-gradient(180deg, #fffdf4 0%, #fff8df 62%, #ffffff 62%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Subtle traditional watermark glow in top section */
+    .top-section {
+      padding: 14px 14px 8px 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header Row: Logo + Maroon Banners */
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    /* Circular Emblem Logo on Top-Left */
+    .emblem-wrapper {
+      width: 155px;
+      height: 155px;
+      flex-shrink: 0;
+      z-index: 5;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(120, 19, 34, 0.25);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emblem-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Right Side Title Banners */
+    .header-banners {
+      flex: 1;
+      margin-left: -26px; /* Overlaps slightly behind logo like reference */
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-pill {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 30px;
+      padding: 8px 12px 8px 32px;
+      text-align: center;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .org-pill h1 {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .yatra-pill {
+      background: var(--maroon);
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 5px 10px 5px 30px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .yatra-pill h2 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Pilgrim ID Card Title Block */
+    .id-title-block {
+      text-align: center;
+      margin-left: 115px;
+      margin-top: -12px;
+    }
+
+    .id-title-block h3 {
+      color: var(--maroon);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .id-title-block p {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-brown);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Middle Body: Photo Box + Pilgrim Details */
+    .middle-section {
+      display: flex;
+      gap: 14px;
+      padding: 6px 14px 10px 14px;
+      align-items: flex-start;
+      z-index: 2;
+    }
+
+    /* Left Photo Box */
+    .photo-box {
+      width: 132px;
+      height: 158px;
+      background-color: #ffffff;
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #8c6d53;
+      font-size: 14px;
+      font-weight: 700;
+      overflow: hidden;
+      margin-top: 10px;
+      box-shadow: inset 0 0 8px rgba(212, 163, 56, 0.15);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Right Details Column */
+    .details-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Gold Highlight Box: Palitana • Shatrunjay Giriraj */
+    .location-banner {
+      background: linear-gradient(180deg, #fdf3cf 0%, #f7e4a3 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 4px;
+      padding: 5px 8px;
+      text-align: center;
+    }
+
+    .location-banner .place-title {
+      color: var(--maroon);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .location-banner .motto {
+      color: var(--text-brown);
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Form Fields */
+    .fields-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .field-label {
+      white-space: nowrap;
+      margin-right: 6px;
+    }
+
+    .field-value {
+      flex: 1;
+      border-bottom: 1px dashed #c49a45;
+      color: #1f2937;
+      font-weight: 600;
+      min-height: 18px;
+      padding-left: 4px;
+    }
+
+    /* Bus Number Pill */
+    .bus-pill {
+      background-color: var(--maroon);
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .bus-pill span.bus-val {
+      flex: 1;
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.75);
+      margin-left: 8px;
+      text-align: center;
+      letter-spacing: 1px;
+      min-height: 18px;
+    }
+
+    /* Bottom Scenic Temple Artwork + Footer Strip */
+    .bottom-artwork {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-top: 2px solid var(--gold);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .bottom-artwork img.temple-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      z-index: 1;
+    }
+
+    .footer-strip {
+      position: relative;
+      z-index: 2;
+      background: rgba(120, 19, 34, 0.94);
+      color: #fff6d6;
+      border-top: 1.5px solid var(--gold);
+      text-align: center;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    /* Print Button & Print Media Rules */
+    .print-btn {
+      margin-top: 18px;
+      background: var(--maroon);
+      color: #fff;
+      border: 2px solid var(--gold);
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .print-btn:hover {
+      background: var(--maroon-dark);
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+      .id-card {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="id-card">
+    <!-- TOP HEADER -->
+    <div class="top-section">
+      <div class="header-row">
+        <!-- Circular Emblem Logo -->
+        <div class="emblem-wrapper">
+          <!-- Replace src with your extracted circular logo image -->
+          <img src="logo.png" alt="संघ लोगो" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:#781322;font-weight:700;font-size:12px;text-align:center;padding:8px;\'>संघ लोगो<br>(logo.png)</span>';" />
+        </div>
+
+        <!-- Maroon Header Banners -->
+        <div class="header-banners">
+          <div class="org-pill">
+            <h1>श्री भक्तामर-सिद्धाचल<br />छः रीपालित संघ</h1>
+          </div>
+          <div class="yatra-pill">
+            <h2>पालिताना तीर्थ पैदल यात्रा</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- ID Card Heading -->
+      <div class="id-title-block">
+        <h3>यात्री पहचान पत्र</h3>
+        <p>PILGRIM ID CARD</p>
+      </div>
+    </div>
+
+    <!-- MIDDLE PHOTO & DETAILS -->
+    <div class="middle-section">
+      <!-- Pilgrim Photo -->
+      <div class="photo-box">
+        <!-- Uncomment img tag below when adding a pilgrim photo -->
+        <!-- <img src="pilgrim-photo.jpg" alt="यात्री का फोटो" /> -->
+        <span>यात्री का<br />फोटो</span>
+      </div>
+
+      <!-- Details & Sub-banner -->
+      <div class="details-column">
+        <div class="location-banner">
+          <div class="place-title">पालिताना &bull; शत्रुंजय गिरिराज</div>
+          <div class="motto">पैदल यात्रा | श्रद्धा &bull; संयम &bull; साधना</div>
+        </div>
+
+        <div class="fields-list">
+          <div class="field-row">
+            <span class="field-label">यात्री का नाम :</span>
+            <span class="field-value" contenteditable="true"></span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">मोबाइल नं. :</span>
+            <span class="field-value" contenteditable="true"></span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">परिवार / ग्रुप :</span>
+            <span class="field-value" contenteditable="true"></span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">यात्री क्रमांक :</span>
+            <span class="field-value" contenteditable="true"></span>
+          </div>
+        </div>
+
+        <div class="bus-pill">
+          <span>बस नंबर :</span>
+          <span class="bus-val" contenteditable="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SCENIC TEMPLE & FOOTER -->
+    <div class="bottom-artwork">
+      <!-- Replace src with your extracted temple sunrise illustration -->
+      <img class="temple-bg" src="temple-banner.jpg" alt="शत्रुंजय गिरिराज मंदिर" />
+      <div class="footer-strip">
+        शाश्वत तीर्थ गिरिराज की मंगल यात्रा
+      </div>
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+</body>
+</html>
